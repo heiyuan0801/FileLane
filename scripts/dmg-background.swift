@@ -2,7 +2,8 @@ import AppKit
 
 // All positions use the same point coordinates as the Finder window in dmg.py.
 let directory = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
-let canvas = NSRect(x: 0, y: 0, width: 660, height: 372)
+// Finder may keep both the path and status bars visible. Leave the bottom clear.
+let canvas = NSRect(x: 0, y: 0, width: 660, height: 400)
 
 func label(_ text: String, y: CGFloat, size: CGFloat, weight: NSFont.Weight, color: NSColor) {
     let attributes: [NSAttributedString.Key: Any] = [
@@ -18,25 +19,26 @@ func render() {
     let sky = NSColor(srgbRed: 0.87, green: 0.96, blue: 1, alpha: 1)
     let lilac = NSColor(srgbRed: 0.90, green: 0.92, blue: 1, alpha: 1)
     NSGradient(colors: [sky, .white, lilac])!.draw(in: canvas, angle: -34)
-    label("FileLane", y: 47, size: 27, weight: .bold, color: ink)
+    label("FileLane", y: 39, size: 26, weight: .bold, color: ink)
 
     // A gentle bend echoes the lane on the folder icon.
     let arrow = NSBezierPath()
-    arrow.move(to: NSPoint(x: 269, y: 198))
-    arrow.curve(to: NSPoint(x: 390, y: 228),
-                controlPoint1: NSPoint(x: 332, y: 198),
-                controlPoint2: NSPoint(x: 326, y: 228))
-    arrow.move(to: NSPoint(x: 375, y: 243))
-    arrow.line(to: NSPoint(x: 390, y: 228))
-    arrow.line(to: NSPoint(x: 375, y: 213))
+    let center = canvas.height - 134
+    arrow.move(to: NSPoint(x: 269, y: center - 15))
+    arrow.curve(to: NSPoint(x: 390, y: center + 15),
+                controlPoint1: NSPoint(x: 332, y: center - 15),
+                controlPoint2: NSPoint(x: 326, y: center + 15))
+    arrow.move(to: NSPoint(x: 375, y: center + 30))
+    arrow.line(to: NSPoint(x: 390, y: center + 15))
+    arrow.line(to: NSPoint(x: 375, y: center))
     arrow.lineWidth = 6
     arrow.lineCapStyle = .round
     arrow.lineJoinStyle = .round
     NSColor(srgbRed: 0.08, green: 0.46, blue: 0.91, alpha: 1).setStroke()
     arrow.stroke()
 
-    label("将 FileLane 拖入「应用程序」", y: 299, size: 16, weight: .medium, color: ink)
-    label("Drag FileLane to Applications", y: 325, size: 14, weight: .regular,
+    label("将 FileLane 拖入「应用程序」", y: 264, size: 16, weight: .medium, color: ink)
+    label("Drag FileLane to Applications", y: 289, size: 14, weight: .regular,
           color: ink.withAlphaComponent(0.72))
 }
 

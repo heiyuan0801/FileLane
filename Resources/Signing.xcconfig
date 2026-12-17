@@ -1,0 +1,2 @@
+// Keep the development team on the build machine. Command-line settings also work.
+#include? "../Signing.local.xcconfig"

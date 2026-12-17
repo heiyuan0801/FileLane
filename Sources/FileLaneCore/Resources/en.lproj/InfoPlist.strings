@@ -1,0 +1,9 @@
+"CFBundleName" = "FileLane";
+"CFBundleDisplayName" = "FileLane";
+"NSDesktopFolderUsageDescription" = "Browse and organize the files you select on your Desktop.";
+"NSDocumentsFolderUsageDescription" = "Browse and organize the documents you select.";
+"NSDownloadsFolderUsageDescription" = "Browse and organize the downloads you select.";
+"NSRemovableVolumesUsageDescription" = "Browse and organize files on external drives.";
+"NSNetworkVolumesUsageDescription" = "Browse and organize folders on mounted network volumes.";
+"文件夹" = "Folder";
+"压缩包" = "Archive";

@@ -1,0 +1,9 @@
+"CFBundleName" = "FileLane";
+"CFBundleDisplayName" = "FileLane";
+"NSDesktopFolderUsageDescription" = "浏览和整理你选择的桌面文件。";
+"NSDocumentsFolderUsageDescription" = "浏览和整理你选择的文稿。";
+"NSDownloadsFolderUsageDescription" = "浏览和整理你选择的下载项目。";
+"NSRemovableVolumesUsageDescription" = "浏览并在外接磁盘之间整理文件。";
+"NSNetworkVolumesUsageDescription" = "浏览并整理已挂载的共享目录。";
+"文件夹" = "文件夹";
+"压缩包" = "压缩包";

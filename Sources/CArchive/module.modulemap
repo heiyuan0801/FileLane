@@ -1,0 +1,5 @@
+module CArchive [system] {
+    header "FileLaneArchive.h"
+    link "archive"
+    export *
+}
